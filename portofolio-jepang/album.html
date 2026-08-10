@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Album | テンドウ</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700;900&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== KANVAS SAKURA ===== -->
+  <canvas id="sakura-canvas"></canvas>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">⛩ <span>テンドウ</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Beranda</a>
+        <a href="tentang.html">Tentang</a>
+        <a href="keahlian.html">Keahlian</a>
+        <a href="album.html" class="active">Album</a>
+        <a href="kontak.html">Kontak</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== HERO HALAMAN ===== -->
+  <section class="album-hero">
+    <p class="hero-kanji">アルバム</p>
+    <h1 class="album-title">Album</h1>
+    <p class="album-sub">作品集 — Kumpulan karya &amp; proyek.</p>
+  </section>
+
+  <!-- ===== PROYEK ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="projects-grid">
+        <article class="project-card reveal">
+          <div class="project-thumb thumb-1"><span>📖</span></div>
+          <div class="project-body">
+            <h3>Minna no Nihongo Bab 1</h3>
+            <p>Belajar bahasa Jepang dasar: perkenalan, profesi &amp; pola kalimat 第1課.</p>
+            <div class="tags">
+              <span>HTML</span><span>CSS</span><span>JS</span>
+            </div>
+            <a href="minna-no-nihongo.html" class="link">Lihat Proyek →</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-thumb thumb-2"><span>🍙</span></div>
+          <div class="project-body">
+            <h3>Bento Store</h3>
+            <p>Toko online makanan bento dengan keranjang belanja sederhana.</p>
+            <div class="tags">
+              <span>React</span><span>Tailwind</span>
+            </div>
+            <a href="#" class="link">Lihat Proyek →</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-thumb thumb-3"><span>🎌</span></div>
+          <div class="project-body">
+            <h3>Kuis Bahasa Jepang</h3>
+            <p>5 forum kuis (Bab 1–5) berisi 50 soal kosakata pilihan ganda.</p>
+            <div class="tags">
+              <span>HTML</span><span>CSS</span><span>JS</span>
+            </div>
+            <a href="kuis-bahasa-jepang.html" class="link">Lihat Proyek →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>⛩ 2025 © Nama Kamu — Dibuat dengan 心 (hati) &amp; banyak animasi.</p>
+    <p class="footer-jp">一期一会 — Setiap momen itu sekali saja.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Bahasa Jepang | テンドウ</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700;900&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== KANVAS SAKURA ===== -->
+  <canvas id="sakura-canvas"></canvas>
+
+  <!-- ===== NAVBAR (satu website) ===== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">⛩ <span>テンドウ</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Beranda</a>
+        <a href="tentang.html">Tentang</a>
+        <a href="keahlian.html">Keahlian</a>
+        <a href="album.html">Album</a>
+        <a href="kontak.html">Kontak</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="album-hero">
+    <p class="hero-kanji">日本語クイズ</p>
+    <h1 class="album-title">Kuis Bahasa Jepang</h1>
+    <p class="album-sub">
+      5 forum kuis untuk Bab 1–5. Tiap forum berisi 10 soal pilihan ganda.
+      頑張って！
+    </p>
+  </section>
+
+  <!-- ===== NAVIGASI FORUM ===== -->
+  <nav class="chapter-tabs">
+    <button class="chapter-tab active" data-chapter="1">第1課</button>
+    <button class="chapter-tab" data-chapter="2">第2課</button>
+    <button class="chapter-tab" data-chapter="3">第3課</button>
+    <button class="chapter-tab" data-chapter="4">第4課</button>
+    <button class="chapter-tab" data-chapter="5">第5課</button>
+  </nav>
+
+  <!-- ===== FORUM BAB 1 ===== -->
+  <section class="chapter active" data-chapter="1">
+    <div class="container">
+      <h2 class="section-title reveal">
+        <span class="kanji">第1課 フォーラム</span>
+        Forum Kuis Bab 1
+      </h2>
+
+      <div class="quiz-grid quiz-block">
+        <div class="quiz-item reveal" data-answer="Saya">
+          <p class="quiz-q">1. 私 (わたし) = ?</p>
+          <div class="quiz-options"><button>Saya</button><button>Kamu</button><button>Guru</button><button>Dokter</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Guru">
+          <p class="quiz-q">2. 先生 (せんせい) = ?</p>
+          <div class="quiz-options"><button>Dokter</button><button>Pelajar</button><button>Guru</button><button>Pegawai bank</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Pelajar">
+          <p class="quiz-q">3. 学生 (がくせい) = ?</p>
+          <div class="quiz-options"><button>Guru</button><button>Dokter</button><button>Polisi</button><button>Pelajar</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Pegawai perusahaan">
+          <p class="quiz-q">4. 会社員 (かいしゃいん) = ?</p>
+          <div class="quiz-options"><button>Pegawai negeri</button><button>Pegawai perusahaan</button><button>Dokter</button><button>Pelajar</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Dokter">
+          <p class="quiz-q">5. 医者 (いしゃ) = ?</p>
+          <div class="quiz-options"><button>Dokter</button><button>Guru</button><button>Pegawai bank</button><button>Pelajar</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Pegawai bank">
+          <p class="quiz-q">6. 銀行員 (ぎんこういん) = ?</p>
+          <div class="quiz-options"><button>Pegawai bank</button><button>Dokter</button><button>Guru</button><button>Polisi</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Orang Jepang">
+          <p class="quiz-q">7. 日本人 (にほんじん) = ?</p>
+          <div class="quiz-options"><button>Orang Indonesia</button><button>Orang Jepang</button><button>Orang Korea</button><button>Orang Tiongkok</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Bahasa Jepang">
+          <p class="quiz-q">8. 日本語 (にほんご) = ?</p>
+          <div class="quiz-options"><button>Bahasa Jepang</button><button>Bahasa Inggris</button><button>Bahasa Korea</button><button>Bahasa Indonesia</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Kamu">
+          <p class="quiz-q">9. 貴方 (あなた) = ?</p>
+          <div class="quiz-options"><button>Saya</button><button>Kamu</button><button>Guru</button><button>Pelajar</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Senang bertemu">
+          <p class="quiz-q">10. はじめまして = ?</p>
+          <div class="quiz-options"><button>Senang bertemu</button><button>Terima kasih</button><button>Selamat pagi</button><button>Sampai jumpa</button></div>
+        </div>
+      </div>
+      <p class="quiz-score" data-score></p>
+    </div>
+  </section>
+
+  <!-- ===== FORUM BAB 2 ===== -->
+  <section class="chapter" data-chapter="2">
+    <div class="container">
+      <h2 class="section-title reveal">
+        <span class="kanji">第2課 フォーラム</span>
+        Forum Kuis Bab 2
+      </h2>
+
+      <div class="quiz-grid quiz-block">
+        <div class="quiz-item reveal" data-answer="Ini">
+          <p class="quiz-q">1. 此れ (これ) = ?</p>
+          <div class="quiz-options"><button>Ini</button><button>Itu</button><button>Buku</button><button>Pensil</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Buku">
+          <p class="quiz-q">2. 本 (ほん) = ?</p>
+          <div class="quiz-options"><button>Buku</button><button>Tas</button><button>Pensil</button><button>Telepon</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Tas">
+          <p class="quiz-q">3. 鞄 (かばん) = ?</p>
+          <div class="quiz-options"><button>Tas</button><button>Buku</button><button>Payung</button><button>Jam</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Pensil">
+          <p class="quiz-q">4. 鉛筆 (えんぴつ) = ?</p>
+          <div class="quiz-options"><button>Pensil</button><button>Buku</button><button>Jam</button><button>Mobil</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Telepon">
+          <p class="quiz-q">5. 電話 (でんわ) = ?</p>
+          <div class="quiz-options"><button>Telepon</button><button>Buku</button><button>Pensil</button><button>Payung</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Jam">
+          <p class="quiz-q">6. 時計 (とけい) = ?</p>
+          <div class="quiz-options"><button>Jam</button><button>Mobil</button><button>Pensil</button><button>Tas</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Payung">
+          <p class="quiz-q">7. 傘 (かさ) = ?</p>
+          <div class="quiz-options"><button>Buku</button><button>Payung</button><button>Jam</button><button>Tas</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Mobil">
+          <p class="quiz-q">8. 車 (くるま) = ?</p>
+          <div class="quiz-options"><button>Tas</button><button>Mobil</button><button>Sepeda</button><button>Payung</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Itu">
+          <p class="quiz-q">9. 其れ (それ) = ?</p>
+          <div class="quiz-options"><button>Ini</button><button>Itu</button><button>Di sana</button><button>Kapan</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Apa itu?">
+          <p class="quiz-q">10. それは なんですか = ?</p>
+          <div class="quiz-options"><button>Siapa ini?</button><button>Apa itu?</button><button>Di mana?</button><button>Kapan?</button></div>
+        </div>
+      </div>
+      <p class="quiz-score" data-score></p>
+    </div>
+  </section>
+
+  <!-- ===== FORUM BAB 3 ===== -->
+  <section class="chapter" data-chapter="3">
+    <div class="container">
+      <h2 class="section-title reveal">
+        <span class="kanji">第3課 フォーラム</span>
+        Forum Kuis Bab 3
+      </h2>
+
+      <div class="quiz-grid quiz-block">
+        <div class="quiz-item reveal" data-answer="Di sini">
+          <p class="quiz-q">1. 此処 (ここ) = ?</p>
+          <div class="quiz-options"><button>Di sini</button><button>Di sana</button><button>Di mana</button><button>Sekarang</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Stasiun">
+          <p class="quiz-q">2. 駅 (えき) = ?</p>
+          <div class="quiz-options"><button>Sekolah</button><button>Stasiun</button><button>Toilet</button><button>Rumah</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Toilet">
+          <p class="quiz-q">3. 便所 (トイレ) = ?</p>
+          <div class="quiz-options"><button>Kafe</button><button>Toilet</button><button>Stasiun</button><button>Toko</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Di mana">
+          <p class="quiz-q">4. 何処 (どこ) = ?</p>
+          <div class="quiz-options"><button>Di sini</button><button>Di mana</button><button>Jam berapa</button><button>Siapa</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Sekolah">
+          <p class="quiz-q">5. 学校 (がっこう) = ?</p>
+          <div class="quiz-options"><button>Toko</button><button>Sekolah</button><button>Negara</button><button>Rumah</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Negara">
+          <p class="quiz-q">6. 国 (くに) = ?</p>
+          <div class="quiz-options"><button>Kota</button><button>Negara</button><button>Rumah</button><button>Stasiun</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Rumah">
+          <p class="quiz-q">7. 家 (いえ) = ?</p>
+          <div class="quiz-options"><button>Sekolah</button><button>Rumah</button><button>Stasiun</button><button>Toko</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Toko">
+          <p class="quiz-q">8. 店 (みせ) = ?</p>
+          <div class="quiz-options"><button>Stasiun</button><button>Rumah</button><button>Toko</button><button>Sekolah</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Di sana">
+          <p class="quiz-q">9. 其処 (そこ) = ?</p>
+          <div class="quiz-options"><button>Di sini</button><button>Di sana</button><button>Di mana</button><button>Di sana (jauh)</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Di sana (jauh)">
+          <p class="quiz-q">10. あそこ = ?</p>
+          <div class="quiz-options"><button>Di sini</button><button>Di sana</button><button>Di sana (jauh)</button><button>Di mana</button></div>
+        </div>
+      </div>
+      <p class="quiz-score" data-score></p>
+    </div>
+  </section>
+
+  <!-- ===== FORUM BAB 4 ===== -->
+  <section class="chapter" data-chapter="4">
+    <div class="container">
+      <h2 class="section-title reveal">
+        <span class="kanji">第4課 フォーラム</span>
+        Forum Kuis Bab 4
+      </h2>
+
+      <div class="quiz-grid quiz-block">
+        <div class="quiz-item reveal" data-answer="Sekarang">
+          <p class="quiz-q">1. 今 (いま) = ?</p>
+          <div class="quiz-options"><button>Sekarang</button><button>Pagi</button><button>Siang</button><button>Malam</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Pagi">
+          <p class="quiz-q">2. 朝 (あさ) = ?</p>
+          <div class="quiz-options"><button>Malam</button><button>Pagi</button><button>Siang</button><button>Waktu</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Malam">
+          <p class="quiz-q">3. 晩 (ばん) = ?</p>
+          <div class="quiz-options"><button>Siang</button><button>Pagi</button><button>Malam</button><button>Setengah</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Setengah">
+          <p class="quiz-q">4. 半 (はん) = ?</p>
+          <div class="quiz-options"><button>Waktu</button><button>Setengah</button><button>Pagi</button><button>Jam</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Waktu">
+          <p class="quiz-q">5. 時間 (じかん) = ?</p>
+          <div class="quiz-options"><button>Waktu</button><button>Malam</button><button>Setengah</button><button>Pagi</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Pagi (AM)">
+          <p class="quiz-q">6. 午前 (ごぜん) = ?</p>
+          <div class="quiz-options"><button>Pagi (AM)</button><button>Sore (PM)</button><button>Siang</button><button>Malam</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Sore (PM)">
+          <p class="quiz-q">7. 午後 (ごご) = ?</p>
+          <div class="quiz-options"><button>Pagi (AM)</button><button>Sore (PM)</button><button>Siang</button><button>Malam</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Jam 7">
+          <p class="quiz-q">8. 7じ = ?</p>
+          <div class="quiz-options"><button>Jam 7</button><button>Jam 9</button><button>Jam 3</button><button>Jam 5</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Dari jam 9 sampai 5">
+          <p class="quiz-q">9. 9じから 5じまで = ?</p>
+          <div class="quiz-options"><button>Dari jam 9 sampai 5</button><button>Dari jam 5 sampai 9</button><button>Sampai jam 9</button><button>Jam 9 lewat 5</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Malam (larut)">
+          <p class="quiz-q">10. 夜 (よる) = ?</p>
+          <div class="quiz-options"><button>Pagi</button><button>Siang</button><button>Malam (larut)</button><button>Setengah</button></div>
+        </div>
+      </div>
+      <p class="quiz-score" data-score></p>
+    </div>
+  </section>
+
+  <!-- ===== FORUM BAB 5 ===== -->
+  <section class="chapter" data-chapter="5">
+    <div class="container">
+      <h2 class="section-title reveal">
+        <span class="kanji">第5課 フォーラム</span>
+        Forum Kuis Bab 5
+      </h2>
+
+      <div class="quiz-grid quiz-block">
+        <div class="quiz-item reveal" data-answer="Pergi">
+          <p class="quiz-q">1. 行きます (いきます) = ?</p>
+          <div class="quiz-options"><button>Pergi</button><button>Datang</button><button>Pulang</button><button>Makan</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Datang">
+          <p class="quiz-q">2. 来ます (きます) = ?</p>
+          <div class="quiz-options"><button>Pergi</button><button>Datang</button><button>Pulang</button><button>Tidur</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Pulang">
+          <p class="quiz-q">3. 帰ります (かえります) = ?</p>
+          <div class="quiz-options"><button>Pergi</button><button>Datang</button><button>Pulang</button><button>Tidur</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Rumah">
+          <p class="quiz-q">4. 家 (うち) = ?</p>
+          <div class="quiz-options"><button>Sekolah</button><button>Rumah</button><button>Stasiun</button><button>Kantor</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Kereta">
+          <p class="quiz-q">5. 電車 (でんしゃ) = ?</p>
+          <div class="quiz-options"><button>Mobil</button><button>Kereta</button><button>Bus</button><button>Sepeda</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Sepeda">
+          <p class="quiz-q">6. 自転車 (じてんしゃ) = ?</p>
+          <div class="quiz-options"><button>Kereta</button><button>Mobil</button><button>Sepeda</button><button>Bus</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Mobil">
+          <p class="quiz-q">7. 車 (くるま) = ?</p>
+          <div class="quiz-options"><button>Tas</button><button>Mobil</button><button>Sepeda</button><button>Bus</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Teman">
+          <p class="quiz-q">8. 友達 (ともだち) = ?</p>
+          <div class="quiz-options"><button>Guru</button><button>Teman</button><button>Keluarga</button><button>Tetangga</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Pergi ke sekolah">
+          <p class="quiz-q">9. がっこうへ いきます = ?</p>
+          <div class="quiz-options"><button>Pergi ke sekolah</button><button>Datang dari sekolah</button><button>Pulang ke rumah</button><button>Pergi ke rumah</button></div>
+        </div>
+        <div class="quiz-item reveal" data-answer="Pergi sendirian">
+          <p class="quiz-q">10. ひとりで いきます = ?</p>
+          <div class="quiz-options"><button>Pergi bersama teman</button><button>Pergi sendirian</button><button>Pergi naik kereta</button><button>Pulang sendirian</button></div>
+        </div>
+      </div>
+      <p class="quiz-score" data-score></p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>🎌 Kuis Bahasa Jepang — bagian dari Portofolio テンドウ.</p>
+    <p class="footer-jp">継続は力なり — Konsistensi adalah kekuatan.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

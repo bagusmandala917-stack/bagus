@@ -1,0 +1,1507 @@
+/* ============================================================
+   PORTFOLIO BERTEMA JEPANG — Anime Style
+   Palet warna: vermilion (merah), sakura (pink), ink (hitam), paper (putih)
+   ============================================================ */
+
+:root {
+  --vermilion: #e63946;
+  --sakura: #ffd5dc;
+  --sakura-deep: #ff8fa3;
+  --ink: #1f1a24;
+  --ink-soft: #2b2430;
+  --paper: #fff8f0;
+  --gold: #e9c46a;
+  --serif: "Noto Serif JP", "Times New Roman", serif;
+  --gothic: "Zen Kaku Gothic New", "Segoe UI", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--gothic);
+  color: var(--ink);
+  background: var(--paper);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* ===== KANVAS SAKURA (background) ===== */
+#sakura-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Konten di atas kanvas */
+.navbar,
+.hero,
+.section,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 50;
+  padding: 18px 0;
+  transition: background 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease;
+}
+
+.navbar.scrolled {
+  background: rgba(31, 26, 36, 0.92);
+  backdrop-filter: blur(8px);
+  padding: 10px 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.navbar.scrolled .nav-links a,
+.navbar.scrolled .logo {
+  color: var(--paper);
+}
+
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: var(--vermilion);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-links a:hover {
+  color: var(--vermilion);
+}
+
+.nav-links a.active {
+  color: var(--vermilion);
+  font-weight: 700;
+}
+
+.nav-links a.active::after {
+  width: 100%;
+}
+
+.navbar.scrolled .nav-links a.active {
+  color: var(--sakura-deep);
+}
+
+.navbar.scrolled .nav-links a:hover {
+  color: var(--sakura-deep);
+}
+
+/* Hamburger (mobile) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.hamburger span {
+  width: 26px;
+  height: 3px;
+  background: var(--ink);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.navbar.scrolled .hamburger span {
+  background: var(--paper);
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 24px 60px;
+  background: linear-gradient(180deg, #ffe3ea 0%, #fff8f0 65%, #fde7ef 100%);
+}
+
+/* Lingkaran matahari merah (seperti bendera Jepang / anime) */
+.sun {
+  position: absolute;
+  top: 18%;
+  right: 12%;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffb3c1 0%, #e63946 70%, #e63946 100%);
+  opacity: 0.75;
+  animation: sun-glow 6s ease-in-out infinite;
+  box-shadow: 0 0 80px rgba(230, 57, 70, 0.5);
+}
+
+@keyframes sun-glow {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.08); filter: brightness(1.15); }
+}
+
+.hero-kanji {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  color: var(--vermilion);
+  letter-spacing: 8px;
+  margin-bottom: 10px;
+  animation: fade-slide 1.2s ease both;
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 7vw, 4.8rem);
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 16px;
+  min-height: 1.3em;
+  animation: fade-slide 1.2s ease 0.15s both;
+}
+
+.hero-title .cursor {
+  color: var(--vermilion);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.hero-sub {
+  font-size: 1.15rem;
+  color: #5a4b52;
+  max-width: 560px;
+  margin: 0 auto 30px;
+  animation: fade-slide 1.2s ease 0.3s both;
+}
+
+.hero-sub strong { color: var(--vermilion); }
+.hero-sub em { color: var(--sakura-deep); font-style: italic; }
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fade-slide 1.2s ease 0.45s both;
+}
+
+/* ===== TOMBOL ===== */
+.btn {
+  display: inline-block;
+  padding: 13px 30px;
+  border-radius: 50px;
+  font-family: var(--gothic);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn-primary {
+  background: var(--vermilion);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(230, 57, 70, 0.35);
+}
+
+.btn-primary:hover {
+  background: #c92f3c;
+  box-shadow: 0 12px 26px rgba(230, 57, 70, 0.45);
+}
+
+.btn-ghost {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-sm {
+  padding: 10px 22px;
+  font-size: 0.85rem;
+}
+
+/* ===== TORII GATE (gerbang Jepang) ===== */
+.torii {
+  margin: 55px auto 0;
+  width: 170px;
+  height: 130px;
+  position: relative;
+  animation: torii-bounce 3.5s ease-in-out infinite;
+}
+
+.torii-top {
+  height: 14px;
+  border-radius: 8px 8px 0 0;
+  background: var(--vermilion);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.torii-top::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: -16px;
+  right: -16px;
+  height: 26px;
+  border-radius: 0 0 12px 12px;
+  background: var(--vermilion);
+}
+
+.torii-top::after {
+  content: "⛩";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.4rem;
+  color: #fff;
+  line-height: 14px;
+}
+
+.torii-legs {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 28px;
+}
+
+.torii-legs span {
+  width: 14px;
+  height: 82px;
+  background: var(--vermilion);
+  border-radius: 4px;
+}
+
+@keyframes torii-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ===== SCROLL HINT ===== */
+.scroll-hint {
+  position: absolute;
+  bottom: 24px;
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  color: #8b6f76;
+  text-decoration: none;
+  animation: bounce 1.8s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+/* ===== SEKSI UMUM ===== */
+.section {
+  padding: 100px 24px;
+}
+
+.section-alt {
+  background: #fdf0f2;
+}
+
+.container {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.section-title {
+  text-align: center;
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 60px;
+}
+
+.section-title .kanji {
+  display: block;
+  font-size: 0.55em;
+  font-weight: 600;
+  color: var(--vermilion);
+  letter-spacing: 10px;
+  margin-bottom: 6px;
+}
+
+/* ===== REVEAL ON SCROLL ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(45px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== TENTANG ===== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.avatar-frame {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto;
+  border: 6px solid var(--sakura);
+  box-shadow: 0 0 0 4px var(--vermilion), 0 15px 35px rgba(230, 57, 70, 0.25);
+  transition: transform 0.5s ease;
+  animation: avatar-float 4s ease-in-out infinite;
+}
+
+.avatar-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes avatar-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.avatar-caption {
+  text-align: center;
+  margin-top: 14px;
+  font-family: var(--serif);
+  color: #8b6f76;
+  font-size: 0.85rem;
+}
+
+.about-text p {
+  margin-bottom: 16px;
+  color: #4a3f45;
+}
+
+.about-text strong { color: var(--vermilion); }
+.about-text em { color: var(--sakura-deep); }
+
+.info-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 24px;
+  margin: 26px 0;
+}
+
+.info-list div {
+  background: #fff;
+  border-left: 3px solid var(--vermilion);
+  padding: 9px 14px;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.92rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.info-list span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--sakura-deep);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* ===== SKILLS ===== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 26px;
+}
+
+.skill-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 30px 24px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(230, 57, 70, 0.15);
+}
+
+.skill-icon {
+  font-size: 2.6rem;
+  display: inline-block;
+  animation: icon-swing 2.5s ease-in-out infinite;
+}
+
+.skill-card:nth-child(2) .skill-icon { animation-delay: 0.3s; }
+.skill-card:nth-child(3) .skill-icon { animation-delay: 0.6s; }
+.skill-card:nth-child(4) .skill-icon { animation-delay: 0.9s; }
+
+@keyframes icon-swing {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+.skill-card h3 {
+  font-family: var(--serif);
+  margin: 12px 0 14px;
+  font-size: 1.15rem;
+}
+
+.bar {
+  height: 8px;
+  background: #ffe3ea;
+  border-radius: 50px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 50px;
+  background: linear-gradient(90deg, var(--sakura-deep), var(--vermilion));
+  transition: width 1.4s ease;
+}
+
+.skill-card.visible .bar span {
+  width: var(--w);
+}
+
+.skill-card p {
+  font-size: 0.85rem;
+  color: #6b5b62;
+}
+
+/* ===== PROJECTS ===== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 26px;
+}
+
+.project-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 18px 40px rgba(230, 57, 70, 0.18);
+}
+
+.project-thumb {
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.4rem;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-thumb span {
+  animation: icon-swing 2.5s ease-in-out infinite;
+}
+
+.thumb-1 {
+  background: linear-gradient(135deg, #e63946, #b02a36);
+}
+.thumb-2 {
+  background: linear-gradient(135deg, #ff8fa3, #e63946);
+}
+.thumb-3 {
+  background: linear-gradient(135deg, #2b2430, #e63946);
+}
+
+/* pattern hujan sakura di thumbnail */
+.project-thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  opacity: 0.5;
+}
+
+.project-body {
+  padding: 22px 24px 26px;
+}
+
+.project-body h3 {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.project-body p {
+  font-size: 0.88rem;
+  color: #6b5b62;
+  margin-bottom: 14px;
+}
+
+.tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.tags span {
+  background: #ffe3ea;
+  color: var(--vermilion);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 50px;
+}
+
+.link {
+  color: var(--vermilion);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: letter-spacing 0.3s;
+}
+
+.link:hover {
+  letter-spacing: 1px;
+}
+
+/* ===== KONTAK ===== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.contact-form input,
+.contact-form textarea {
+  font-family: var(--gothic);
+  font-size: 0.95rem;
+  padding: 13px 16px;
+  border: 2px solid #ffe3ea;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  background: #fffaf3;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--vermilion);
+  box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.12);
+}
+
+.contact-form .btn {
+  align-self: flex-start;
+  border: none;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-info p {
+  font-family: var(--serif);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.social {
+  display: block;
+  background: #fff;
+  padding: 14px 18px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 500;
+  border-left: 4px solid var(--sakura-deep);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.social:hover {
+  transform: translateX(8px);
+  border-color: var(--vermilion);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+  padding: 40px 24px;
+  font-size: 0.9rem;
+}
+
+.footer-jp {
+  font-family: var(--serif);
+  color: var(--sakura-deep);
+  margin-top: 6px;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+}
+
+/* ===== ANIMASI UMUM ===== */
+@keyframes fade-slide {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 860px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-list {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    height: 100vh;
+    width: 70%;
+    max-width: 300px;
+    background: var(--ink);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    transition: right 0.4s ease;
+    z-index: 40;
+  }
+
+  .nav-links.open {
+    right: 0;
+  }
+
+  .nav-links a {
+    color: var(--paper) !important;
+    font-size: 1.1rem;
+  }
+
+  .nav-links a::after {
+    background: var(--sakura-deep);
+  }
+
+  .hamburger {
+    display: flex;
+    z-index: 60;
+  }
+
+  .navbar.scrolled .hamburger span,
+  .hamburger span {
+    background: var(--ink);
+  }
+
+  .navbar.scrolled .hamburger span {
+    background: var(--paper);
+  }
+
+  .sun {
+    width: 90px;
+    height: 90px;
+    top: 12%;
+    right: 6%;
+  }
+}
+
+/* ============================================================
+   HALAMAN ALBUM "KUIL DIGITAL"
+   ============================================================ */
+
+.album-hero {
+  padding: 140px 24px 60px;
+  text-align: center;
+  background: linear-gradient(180deg, #ffe3ea 0%, #fff8f0 70%, #fff8f0 100%);
+}
+
+.album-hero .hero-kanji {
+  margin-bottom: 8px;
+  letter-spacing: 12px;
+}
+
+.album-title {
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.album-sub {
+  color: #5a4b52;
+  font-size: 1.05rem;
+}
+
+.album-section {
+  padding-top: 40px;
+}
+
+/* Grid galeri */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.gallery-item {
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  cursor: zoom-in;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(230, 57, 70, 0.2);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+.gallery-item figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 26px 14px 12px;
+  font-size: 0.85rem;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(31, 26, 36, 0.85));
+}
+
+.album-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 50px;
+}
+
+/* ===== LIGHTBOX ===== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(31, 26, 36, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+  padding: 40px 24px;
+}
+
+.lightbox.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-img {
+  max-width: 92vw;
+  max-height: 78vh;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  border: 3px solid var(--sakura);
+  transform: scale(0.92);
+  transition: transform 0.35s ease;
+}
+
+.lightbox.open .lightbox-img {
+  transform: scale(1);
+}
+
+.lightbox-caption {
+  color: var(--paper);
+  font-family: var(--serif);
+  margin-top: 16px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 28px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--sakura);
+  background: transparent;
+  color: var(--paper);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.lightbox-close:hover {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  transform: rotate(90deg);
+}
+
+/* ============================================================
+   HALAMAN "MINNA NO NIHONGO BAB 1"
+   ============================================================ */
+
+/* Pola kalimat */
+.sub-title {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  color: var(--ink);
+  margin: 0 0 22px;
+}
+
+.grammar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.grammar-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 26px 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  border-top: 5px solid var(--vermilion);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.grammar-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(230, 57, 70, 0.15);
+}
+
+.grammar-card h3 {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  color: var(--vermilion);
+  margin-bottom: 10px;
+}
+
+.grammar-jp {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.grammar-roma {
+  color: #8b6f76;
+  font-size: 0.85rem;
+  font-style: italic;
+  margin-bottom: 12px;
+}
+
+.grammar-note {
+  color: #8b6f76;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+
+.grammar-id {
+  color: var(--vermilion);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* Kosakata */
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 18px;
+}
+
+.vocab-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 22px 16px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vocab-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(230, 57, 70, 0.15);
+}
+
+.vocab-jp {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.vocab-kanji {
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  font-weight: 900;
+  color: var(--vermilion);
+  line-height: 1.3;
+}
+
+.vocab-roma {
+  color: var(--sakura-deep);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin: 6px 0 2px;
+}
+
+.vocab-id {
+  font-size: 0.9rem;
+  color: #4a3f45;
+}
+
+/* Percakapan (会話) */
+.dialogue {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.dialogue .line {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.dialogue .who {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--vermilion);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  font-family: var(--serif);
+  margin-top: 4px;
+}
+
+.dialogue .line:nth-child(odd) .who {
+  background: var(--sakura-deep);
+}
+
+.dialogue .bubble {
+  background: #fffaf3;
+  border-radius: 14px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--sakura-deep);
+}
+
+.dialogue .bubble .jp {
+  font-family: var(--serif);
+  font-size: 0.98rem;
+  margin: 0;
+  color: var(--ink);
+}
+
+.dialogue .bubble .id {
+  font-size: 0.82rem;
+  color: #8b6f76;
+  margin: 4px 0 0;
+}
+
+/* Tab bab */
+.chapter-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 14px 24px;
+  background: rgba(255, 248, 240, 0.92);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.chapter-tab {
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 9px 22px;
+  border-radius: 50px;
+  border: 2px solid #ffe3ea;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.3s;
+}
+
+.chapter-tab:hover {
+  border-color: var(--sakura-deep);
+  transform: translateY(-2px);
+}
+
+.chapter-tab.active {
+  background: var(--vermilion);
+  color: #fff;
+  border-color: var(--vermilion);
+  box-shadow: 0 6px 16px rgba(230, 57, 70, 0.35);
+}
+
+/* Sembunyikan bab yang tidak aktif */
+.chapter {
+  display: none;
+  padding-top: 70px;
+}
+
+.chapter.active {
+  display: block;
+}
+
+.chapter .section-title {
+  margin-bottom: 45px;
+}
+
+/* ============================================================
+   HALAMAN "ANIME LIST"
+   ============================================================ */
+
+.anime-section {
+  padding-top: 40px;
+}
+
+.anime-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.anime-search {
+  width: 100%;
+  max-width: 460px;
+  font-family: var(--gothic);
+  font-size: 0.95rem;
+  padding: 13px 18px;
+  border: 2px solid #ffe3ea;
+  border-radius: 50px;
+  outline: none;
+  background: #fff;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.anime-search:focus {
+  border-color: var(--vermilion);
+  box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.12);
+}
+
+.filter-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.filter-btn {
+  font-family: var(--gothic);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: 2px solid #ffe3ea;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.filter-btn:hover {
+  border-color: var(--sakura-deep);
+}
+
+.filter-btn.active {
+  background: var(--vermilion);
+  color: #fff;
+  border-color: var(--vermilion);
+}
+
+.anime-total {
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  color: #8b6f76;
+  margin: 0;
+}
+
+.anime-table-wrap {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  overflow-x: auto;
+}
+
+.anime-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 620px;
+}
+
+.anime-table thead th {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--serif);
+  font-size: 0.85rem;
+  padding: 14px 16px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.anime-table thead th:first-child {
+  width: 50px;
+}
+
+.anime-table tbody tr {
+  border-bottom: 1px solid #f4e3e8;
+  transition: background 0.25s;
+}
+
+.anime-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.anime-table tbody tr:hover {
+  background: #fff7f0;
+}
+
+.anime-table tbody td {
+  padding: 14px 16px;
+  font-size: 0.92rem;
+  vertical-align: middle;
+}
+
+.rank {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: #b9a3ab;
+}
+
+.title-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.anime-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.anime-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.anime-kanji {
+  font-size: 0.78rem;
+  color: #b9a3ab;
+}
+
+.score-badge {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 1rem;
+  padding: 4px 12px;
+  border-radius: 50px;
+  background: #fffaf3;
+  border: 2px solid currentColor;
+  white-space: nowrap;
+}
+
+.status-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 50px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.status-Watching {
+  background: var(--vermilion);
+}
+
+.status-Completed {
+  background: #2a9d3f;
+}
+
+.status-PlanToWatch {
+  background: #8b6f76;
+}
+
+.anime-empty {
+  text-align: center;
+  margin-top: 30px;
+  color: #8b6f76;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+}
+
+@media (max-width: 600px) {
+  .anime-table tbody td {
+    font-size: 0.85rem;
+  }
+}
+
+/* ============================================================
+   HALAMAN "KUIS BAHASA JEPANG"
+   ============================================================ */
+
+.quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+}
+
+.quiz-item {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  border-top: 5px solid var(--sakura-deep);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.quiz-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(230, 57, 70, 0.15);
+}
+
+.quiz-q {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quiz-options button {
+  font-family: var(--gothic);
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-align: left;
+  padding: 11px 16px;
+  border-radius: 10px;
+  border: 2px solid #ffe3ea;
+  background: #fffaf3;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.3s, background 0.3s, color 0.3s, transform 0.2s;
+}
+
+.quiz-options button:hover {
+  border-color: var(--sakura-deep);
+  transform: translateX(4px);
+}
+
+.quiz-options button.correct {
+  background: #e4f6e8;
+  border-color: #2a9d3f;
+  color: #1f6b2c;
+  font-weight: 700;
+}
+
+.quiz-options button.wrong {
+  background: #ffe9ec;
+  border-color: var(--vermilion);
+  color: #a3222e;
+}
+
+.quiz-options button:disabled {
+  cursor: default;
+}
+
+.quiz-item.answered .quiz-options button {
+  opacity: 0.55;
+}
+
+.quiz-item.answered .quiz-options button.correct {
+  opacity: 1;
+}
+
+.quiz-feedback {
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-top: 12px;
+  min-height: 1.2em;
+}
+
+.quiz-feedback.good {
+  color: #1f6b2c;
+}
+
+.quiz-feedback.bad {
+  color: #a3222e;
+}
+
+.quiz-score {
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--vermilion);
+  margin-top: 40px;
+  padding: 18px 24px;
+  background: #fff;
+  border-radius: 50px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  border: 2px dashed var(--sakura-deep);
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 600px) {
+  .quiz-score {
+    font-size: 1.05rem;
+  }
+}

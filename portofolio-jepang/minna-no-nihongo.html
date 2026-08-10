@@ -1,0 +1,418 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minna no Nihongo Bab 1–5 | テンドウ</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700;900&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== KANVAS SAKURA ===== -->
+  <canvas id="sakura-canvas"></canvas>
+
+  <!-- ===== NAVBAR (satu website) ===== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">⛩ <span>テンドウ</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Beranda</a>
+        <a href="tentang.html">Tentang</a>
+        <a href="keahlian.html">Keahlian</a>
+        <a href="album.html">Album</a>
+        <a href="kontak.html">Kontak</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="album-hero">
+    <p class="hero-kanji">みんなの日本語</p>
+    <h1 class="album-title">第1課〜第5課</h1>
+    <p class="album-sub">
+      Materi lengkap Bab 1–5: tata bahasa, kosakata ber-kanji, contoh percakapan,
+      dan kuis. 毎日 少しずつ がんばろう！
+    </p>
+  </section>
+
+  <!-- ===== NAVIGASI BAB ===== -->
+  <nav class="chapter-tabs">
+    <button class="chapter-tab active" data-chapter="1">第1課</button>
+    <button class="chapter-tab" data-chapter="2">第2課</button>
+    <button class="chapter-tab" data-chapter="3">第3課</button>
+    <button class="chapter-tab" data-chapter="4">第4課</button>
+    <button class="chapter-tab" data-chapter="5">第5課</button>
+  </nav>
+
+  <!-- ===== BAB 1 ===== -->
+  <section class="chapter active" data-chapter="1">
+    <div class="container">
+
+      <h2 class="section-title reveal">
+        <span class="kanji">第1課</span>
+        わたしは 〜です
+      </h2>
+
+      <h3 class="sub-title reveal">📖 文法 — Pola Kalimat</h3>
+      <div class="grammar-grid">
+        <article class="grammar-card reveal">
+          <h3>〜は 〜です</h3>
+          <p class="grammar-jp">わたしは がくせい です。</p>
+          <p class="grammar-roma">Watashi wa gakusei desu.</p>
+          <p class="grammar-note">「は」 penanda topik. 「です」 berarti "adalah".</p>
+          <p class="grammar-id">→ Saya (adalah) pelajar.</p>
+        </article>
+
+        <article class="grammar-card reveal">
+          <h3>〜は 〜じゃ ありません</h3>
+          <p class="grammar-jp">わたしは にほんじんじゃ ありません。</p>
+          <p class="grammar-roma">Watashi wa nihonjin ja arimasen.</p>
+          <p class="grammar-note">Bentuk negatif dari 「です」.</p>
+          <p class="grammar-id">→ Saya bukan orang Jepang.</p>
+        </article>
+
+        <article class="grammar-card reveal">
+          <h3>〜は 〜ですか</h3>
+          <p class="grammar-jp">あなたは がくせい ですか。</p>
+          <p class="grammar-roma">Anata wa gakusei desu ka.</p>
+          <p class="grammar-note">Partikel 「か」 di akhir = kalimat tanya. Jawab: はい / いいえ。</p>
+          <p class="grammar-id">→ Apakah kamu pelajar?</p>
+        </article>
+
+        <article class="grammar-card reveal">
+          <h3>〜も 〜です</h3>
+          <p class="grammar-jp">テンドウさんも がくせい です。</p>
+          <p class="grammar-roma">Tendou-san mo gakusei desu.</p>
+          <p class="grammar-note">「も」 = juga.</p>
+          <p class="grammar-id">→ Tendou juga pelajar.</p>
+        </article>
+      </div>
+
+      <h3 class="sub-title reveal">🗣 単語 — Kosakata (dengan Kanji)</h3>
+      <div class="vocab-grid">
+        <div class="vocab-card reveal"><p class="vocab-kanji">私</p><p class="vocab-jp">わたし</p><p class="vocab-roma">watashi</p><p class="vocab-id">Saya</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">貴方</p><p class="vocab-jp">あなた</p><p class="vocab-roma">anata</p><p class="vocab-id">Kamu</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">先生</p><p class="vocab-jp">せんせい</p><p class="vocab-roma">sensei</p><p class="vocab-id">Guru</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">学生</p><p class="vocab-jp">がくせい</p><p class="vocab-roma">gakusei</p><p class="vocab-id">Pelajar</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">会社員</p><p class="vocab-jp">かいしゃいん</p><p class="vocab-roma">kaishain</p><p class="vocab-id">Pegawai perusahaan</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">医者</p><p class="vocab-jp">いしゃ</p><p class="vocab-roma">isha</p><p class="vocab-id">Dokter</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">銀行員</p><p class="vocab-jp">ぎんこういん</p><p class="vocab-roma">ginkouin</p><p class="vocab-id">Pegawai bank</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">日本人</p><p class="vocab-jp">にほんじん</p><p class="vocab-roma">nihonjin</p><p class="vocab-id">Orang Jepang</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">日本語</p><p class="vocab-jp">にほんご</p><p class="vocab-roma">nihongo</p><p class="vocab-id">Bahasa Jepang</p></div>
+      </div>
+
+      <h3 class="sub-title reveal">💬 会話 — Contoh Percakapan</h3>
+      <div class="dialogue reveal">
+        <div class="line"><span class="who">A</span><div class="bubble"><p class="jp">はじめまして。わたしは テンドウです。</p><p class="id">Senang bertemu. Saya Tendou.</p></div></div>
+        <div class="line"><span class="who">B</span><div class="bubble"><p class="jp">はじめまして。わたしは サントスです。</p><p class="id">Senang bertemu. Saya Santos.</p></div></div>
+        <div class="line"><span class="who">A</span><div class="bubble"><p class="jp">サントスさんは がくせいですか。</p><p class="id">Apakah Santos seorang pelajar?</p></div></div>
+        <div class="line"><span class="who">B</span><div class="bubble"><p class="jp">はい、がくせいです。テンドウさんは？</p><p class="id">Ya, pelajar. Kalau Tendou?</p></div></div>
+        <div class="line"><span class="who">A</span><div class="bubble"><p class="jp">わたしも がくせいです。</p><p class="id">Saya juga pelajar.</p></div></div>
+      </div>
+
+      
+
+    </div>
+  </section>
+
+  <!-- ===== BAB 2 ===== -->
+  <section class="chapter" data-chapter="2">
+    <div class="container">
+
+      <h2 class="section-title reveal">
+        <span class="kanji">第2課</span>
+        これは ほんです
+      </h2>
+
+      <h3 class="sub-title reveal">📖 文法 — Pola Kalimat</h3>
+      <div class="grammar-grid">
+        <article class="grammar-card reveal">
+          <h3>これ / それ / あれ</h3>
+          <p class="grammar-jp">これは ほんです。</p>
+          <p class="grammar-roma">Kore wa hon desu.</p>
+          <p class="grammar-note">これ (dekat saya), それ (dekat kamu), あれ (jauh dari keduanya).</p>
+          <p class="grammar-id">→ Ini (adalah) buku.</p>
+        </article>
+
+        <article class="grammar-card reveal">
+          <h3>この / その / あの + 〜</h3>
+          <p class="grammar-jp">その かばんは わたしのです。</p>
+          <p class="grammar-roma">Sono kaban wa watashi no desu.</p>
+          <p class="grammar-note">この / その / あの harus diikuti kata benda.</p>
+          <p class="grammar-id">→ Tas itu milik saya.</p>
+        </article>
+
+        <article class="grammar-card reveal">
+          <h3>〜は なんですか</h3>
+          <p class="grammar-jp">それは なんですか。</p>
+          <p class="grammar-roma">Sore wa nan desu ka.</p>
+          <p class="grammar-note">「なん」 = apa.</p>
+          <p class="grammar-id">→ Apa itu?</p>
+        </article>
+
+        <article class="grammar-card reveal">
+          <h3>〜の〜 (milik)</h3>
+          <p class="grammar-jp">わたしの ほんです。</p>
+          <p class="grammar-roma">Watashi no hon desu.</p>
+          <p class="grammar-note">Kata benda + の + kata benda = kepemilikan.</p>
+          <p class="grammar-id">→ Ini buku saya.</p>
+        </article>
+      </div>
+
+      <h3 class="sub-title reveal">🗣 単語 — Kosakata (dengan Kanji)</h3>
+      <div class="vocab-grid">
+        <div class="vocab-card reveal"><p class="vocab-kanji"></p><p class="vocab-jp">これ</p><p class="vocab-roma">kore</p><p class="vocab-id">Ini</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji"></p><p class="vocab-jp">それ</p><p class="vocab-roma">sore</p><p class="vocab-id">Itu</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji"></p><p class="vocab-jp">あれ</p><p class="vocab-roma">sore</p><p class="vocab-id">Itu</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">本</p><p class="vocab-jp">ほん</p><p class="vocab-roma">hon</p><p class="vocab-id">Buku</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">鞄</p><p class="vocab-jp">かばん</p><p class="vocab-roma">kaban</p><p class="vocab-id">Tas</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">鉛筆</p><p class="vocab-jp">えんぴつ</p><p class="vocab-roma">enpitsu</p><p class="vocab-id">Pensil</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">電話</p><p class="vocab-jp">でんわ</p><p class="vocab-roma">denwa</p><p class="vocab-id">Telepon</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">時計</p><p class="vocab-jp">とけい</p><p class="vocab-roma">tokei</p><p class="vocab-id">Jam</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">傘</p><p class="vocab-jp">かさ</p><p class="vocab-roma">kasa</p><p class="vocab-id">Payung</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">車</p><p class="vocab-jp">くるま</p><p class="vocab-roma">kuruma</p><p class="vocab-id">Mobil</p></div>
+      </div>
+
+      <h3 class="sub-title reveal">💬 会話 — Contoh Percakapan</h3>
+      <div class="dialogue reveal">
+        <div class="line"><span class="who">A</span><div class="bubble"><p class="jp">それは なんですか。</p><p class="id">Apa itu?</p></div></div>
+        <div class="line"><span class="who">B</span><div class="bubble"><p class="jp">これは かばんです。</p><p class="id">Ini tas.</p></div></div>
+        <div class="line"><span class="who">A</span><div class="bubble"><p class="jp">その かばんは だれのですか。</p><p class="id">Tas itu milik siapa?</p></div></div>
+        <div class="line"><span class="who">B</span><div class="bubble"><p class="jp">テンドウさんのです。</p><p class="id">Milik Tendou.</p></div></div>
+        <div class="line"><span class="who">A</span><div class="bubble"><p class="jp">そうですか。</p><p class="id">Begitu rupanya.</p></div></div>
+      </div>
+
+      
+
+    </div>
+  </section>
+
+  <!-- ===== BAB 3 ===== -->
+  <section class="chapter" data-chapter="3">
+    <div class="container">
+
+      <h2 class="section-title reveal">
+        <span class="kanji">第3課</span>
+        トイレは どこですか
+      </h2>
+
+      <h3 class="sub-title reveal">📖 文法 — Pola Kalimat</h3>
+      <div class="grammar-grid">
+        <article class="grammar-card reveal">
+          <h3>ここ / そこ / あそこ</h3>
+          <p class="grammar-jp">トイレは ここです。</p>
+          <p class="grammar-roma">Toire wa koko desu.</p>
+          <p class="grammar-note">Menunjukkan tempat: ここ (dekat saya), そこ (dekat kamu), あそこ (jauh).</p>
+          <p class="grammar-id">→ Toilet ada di sini.</p>
+        </article>
+
+        <article class="grammar-card reveal">
+          <h3>〜は どこですか</h3>
+          <p class="grammar-jp">えきは どこですか。</p>
+          <p class="grammar-roma">Eki wa doko desu ka.</p>
+          <p class="grammar-note">「どこ」 = di mana.</p>
+          <p class="grammar-id">→ Di mana stasiun?</p>
+        </article>
+
+        <article class="grammar-card reveal">
+          <h3>どちらですか (sopan)</h3>
+          <p class="grammar-jp">えきは どちらですか。</p>
+          <p class="grammar-roma">Eki wa dochira desu ka.</p>
+          <p class="grammar-note">「どちら」 lebih sopan daripada 「どこ」.</p>
+          <p class="grammar-id">→ Di mana stasiun? (sopan)</p>
+        </article>
+
+        <article class="grammar-card reveal">
+          <h3>〜は こちらです</h3>
+          <p class="grammar-jp">えきは こちらです。</p>
+          <p class="grammar-roma">Eki wa kochira desu.</p>
+          <p class="grammar-note">「こちら」 bentuk sopan dari 「ここ」.</p>
+          <p class="grammar-id">→ Stasiun di sini. (sopan)</p>
+        </article>
+      </div>
+
+      <h3 class="sub-title reveal">🗣 単語 — Kosakata (dengan Kanji)</h3>
+      <div class="vocab-grid">
+        <div class="vocab-card reveal"><p class="vocab-kanji"></p><p class="vocab-jp">ここ</p><p class="vocab-roma">koko</p><p class="vocab-id">Di sini</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji"></p><p class="vocab-jp">そこ</p><p class="vocab-roma">soko</p><p class="vocab-id">Di sana</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji"></p><p class="vocab-jp">どこ</p><p class="vocab-roma">doko</p><p class="vocab-id">Di mana</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">便所</p><p class="vocab-jp">トイレ</p><p class="vocab-roma">toire</p><p class="vocab-id">Toilet</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">駅</p><p class="vocab-jp">えき</p><p class="vocab-roma">eki</p><p class="vocab-id">Stasiun</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">学校</p><p class="vocab-jp">がっこう</p><p class="vocab-roma">gakkou</p><p class="vocab-id">Sekolah</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">国</p><p class="vocab-jp">くに</p><p class="vocab-roma">kuni</p><p class="vocab-id">Negara</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">家</p><p class="vocab-jp">いえ</p><p class="vocab-roma">ie</p><p class="vocab-id">Rumah</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">店</p><p class="vocab-jp">みせ</p><p class="vocab-roma">mise</p><p class="vocab-id">Toko</p></div>
+      </div>
+
+      <h3 class="sub-title reveal">💬 会話 — Contoh Percakapan</h3>
+      <div class="dialogue reveal">
+        <div class="line"><span class="who">A</span><div class="bubble"><p class="jp">すみません、トイレは どこですか。</p><p class="id">Permisi, di mana toilet?</p></div></div>
+        <div class="line"><span class="who">B</span><div class="bubble"><p class="jp">トイレは あそこです。</p><p class="id">Toilet ada di sana.</p></div></div>
+        <div class="line"><span class="who">A</span><div class="bubble"><p class="jp">ありがとうございます。</p><p class="id">Terima kasih.</p></div></div>
+        <div class="line"><span class="who">B</span><div class="bubble"><p class="jp">どういたしまして。</p><p class="id">Sama-sama.</p></div></div>
+      </div>
+
+      
+
+    </div>
+  </section>
+
+  <!-- ===== BAB 4 ===== -->
+  <section class="chapter" data-chapter="4">
+    <div class="container">
+
+      <h2 class="section-title reveal">
+        <span class="kanji">第4課</span>
+        いま 7じです
+      </h2>
+
+      <h3 class="sub-title reveal">📖 文法 — Pola Kalimat</h3>
+      <div class="grammar-grid">
+        <article class="grammar-card reveal">
+          <h3>いま 〜じです</h3>
+          <p class="grammar-jp">いま 7じです。</p>
+          <p class="grammar-roma">Ima shichiji desu.</p>
+          <p class="grammar-note">「じ」 = jam, 「いま」 = sekarang.</p>
+          <p class="grammar-id">→ Sekarang jam 7.</p>
+        </article>
+
+        <article class="grammar-card reveal">
+          <h3>〜じ 〜ふん (menit)</h3>
+          <p class="grammar-jp">いま 3じ 15ふんです。</p>
+          <p class="grammar-roma">Ima sanji juugo-fun desu.</p>
+          <p class="grammar-note">「ふん / ぷん」 = menit.</p>
+          <p class="grammar-id">→ Sekarang jam 3 lewat 15 menit.</p>
+        </article>
+
+        <article class="grammar-card reveal">
+          <h3>〜じに 〜ます</h3>
+          <p class="grammar-jp">9じに べんきょうします。</p>
+          <p class="grammar-roma">Kuji ni benkyou shimasu.</p>
+          <p class="grammar-note">「に」 menandai waktu melakukan aksi.</p>
+          <p class="grammar-id">→ Saya belajar pada jam 9.</p>
+        </article>
+
+        <article class="grammar-card reveal">
+          <h3>〜から 〜まで</h3>
+          <p class="grammar-jp">9じから 5じまで はたらきます。</p>
+          <p class="grammar-roma">Kuji kara goji made hatarakimasu.</p>
+          <p class="grammar-note">「から」 = dari, 「まで」 = sampai.</p>
+          <p class="grammar-id">→ Saya bekerja dari jam 9 sampai jam 5.</p>
+        </article>
+      </div>
+
+      <h3 class="sub-title reveal">🗣 単語 — Kosakata (dengan Kanji)</h3>
+      <div class="vocab-grid">
+        <div class="vocab-card reveal"><p class="vocab-kanji">今</p><p class="vocab-jp">いま</p><p class="vocab-roma">ima</p><p class="vocab-id">Sekarang</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">朝</p><p class="vocab-jp">あさ</p><p class="vocab-roma">asa</p><p class="vocab-id">Pagi</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">昼</p><p class="vocab-jp">ひる</p><p class="vocab-roma">hiru</p><p class="vocab-id">Siang</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">晩</p><p class="vocab-jp">ばん</p><p class="vocab-roma">ban</p><p class="vocab-id">Malam</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">夜</p><p class="vocab-jp">よる</p><p class="vocab-roma">yoru</p><p class="vocab-id">Malam (larut)</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">時間</p><p class="vocab-jp">じかん</p><p class="vocab-roma">jikan</p><p class="vocab-id">Waktu</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">半</p><p class="vocab-jp">はん</p><p class="vocab-roma">han</p><p class="vocab-id">Setengah</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">午前</p><p class="vocab-jp">ごぜん</p><p class="vocab-roma">gozen</p><p class="vocab-id">Pagi (AM)</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">午後</p><p class="vocab-jp">ごご</p><p class="vocab-roma">gogo</p><p class="vocab-id">Sore (PM)</p></div>
+      </div>
+
+      <h3 class="sub-title reveal">💬 会話 — Contoh Percakapan</h3>
+      <div class="dialogue reveal">
+        <div class="line"><span class="who">A</span><div class="bubble"><p class="jp">すみません、いま なんじですか。</p><p class="id">Permisi, sekarang jam berapa?</p></div></div>
+        <div class="line"><span class="who">B</span><div class="bubble"><p class="jp">いま 8じです。</p><p class="id">Sekarang jam 8.</p></div></div>
+        <div class="line"><span class="who">A</span><div class="bubble"><p class="jp">なんじから はじまりますか。</p><p class="id">Mulai jam berapa?</p></div></div>
+        <div class="line"><span class="who">B</span><div class="bubble"><p class="jp">9じからです。</p><p class="id">Dari jam 9.</p></div></div>
+      </div>
+
+      
+
+    </div>
+  </section>
+
+  <!-- ===== BAB 5 ===== -->
+  <section class="chapter" data-chapter="5">
+    <div class="container">
+
+      <h2 class="section-title reveal">
+        <span class="kanji">第5課</span>
+        がっこうへ いきます
+      </h2>
+
+      <h3 class="sub-title reveal">📖 文法 — Pola Kalimat</h3>
+      <div class="grammar-grid">
+        <article class="grammar-card reveal">
+          <h3>〜へ いきます / きます / かえります</h3>
+          <p class="grammar-jp">がっこうへ いきます。</p>
+          <p class="grammar-roma">Gakkou e ikimasu.</p>
+          <p class="grammar-note">「へ」 = menuju ke (dibaca "e").</p>
+          <p class="grammar-id">→ Pergi ke sekolah.</p>
+        </article>
+
+        <article class="grammar-card reveal">
+          <h3>〜で いきます (kendaraan)</h3>
+          <p class="grammar-jp">でんしゃで いきます。</p>
+          <p class="grammar-roma">Densha de ikimasu.</p>
+          <p class="grammar-note">「で」 = dengan (cara / kendaraan).</p>
+          <p class="grammar-id">→ Pergi naik kereta.</p>
+        </article>
+
+        <article class="grammar-card reveal">
+          <h3>〜と いきます (bersama)</h3>
+          <p class="grammar-jp">ともだちと いきます。</p>
+          <p class="grammar-roma">Tomodachi to ikimasu.</p>
+          <p class="grammar-note">「と」 = bersama / dengan (orang).</p>
+          <p class="grammar-id">→ Pergi bersama teman.</p>
+        </article>
+
+        <article class="grammar-card reveal">
+          <h3>ひとりで いきます</h3>
+          <p class="grammar-jp">ひとりで いきます。</p>
+          <p class="grammar-roma">Hitori de ikimasu.</p>
+          <p class="grammar-note">「ひとりで」 = seorang diri.</p>
+          <p class="grammar-id">→ Pergi sendirian.</p>
+        </article>
+      </div>
+
+      <h3 class="sub-title reveal">🗣 単語 — Kosakata (dengan Kanji)</h3>
+      <div class="vocab-grid">
+        <div class="vocab-card reveal"><p class="vocab-kanji">行きます</p><p class="vocab-jp">いきます</p><p class="vocab-roma">ikimasu</p><p class="vocab-id">Pergi</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">来ます</p><p class="vocab-jp">きます</p><p class="vocab-roma">kimasu</p><p class="vocab-id">Datang</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">帰ります</p><p class="vocab-jp">かえります</p><p class="vocab-roma">kaerimasu</p><p class="vocab-id">Pulang</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">家</p><p class="vocab-jp">うち</p><p class="vocab-roma">uchi</p><p class="vocab-id">Rumah</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">電車</p><p class="vocab-jp">でんしゃ</p><p class="vocab-roma">densha</p><p class="vocab-id">Kereta</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">自転車</p><p class="vocab-jp">じてんしゃ</p><p class="vocab-roma">jitensha</p><p class="vocab-id">Sepeda</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">車</p><p class="vocab-jp">くるま</p><p class="vocab-roma">kuruma</p><p class="vocab-id">Mobil</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">友達</p><p class="vocab-jp">ともだち</p><p class="vocab-roma">tomodachi</p><p class="vocab-id">Teman</p></div>
+        <div class="vocab-card reveal"><p class="vocab-kanji">一人で</p><p class="vocab-jp">ひとりで</p><p class="vocab-roma">hitori de</p><p class="vocab-id">Sendirian</p></div>
+      </div>
+
+      <h3 class="sub-title reveal">💬 会話 — Contoh Percakapan</h3>
+      <div class="dialogue reveal">
+        <div class="line"><span class="who">A</span><div class="bubble"><p class="jp">どこへ いきますか。</p><p class="id">Mau pergi ke mana?</p></div></div>
+        <div class="line"><span class="who">B</span><div class="bubble"><p class="jp">がっこうへ いきます。</p><p class="id">Pergi ke sekolah.</p></div></div>
+        <div class="line"><span class="who">A</span><div class="bubble"><p class="jp">なんで いきますか。</p><p class="id">Naik apa?</p></div></div>
+        <div class="line"><span class="who">B</span><div class="bubble"><p class="jp">でんしゃで いきます。</p><p class="id">Naik kereta.</p></div></div>
+        <div class="line"><span class="who">A</span><div class="bubble"><p class="jp">ひとりでですか。</p><p class="id">Sendirian?</p></div></div>
+        <div class="line"><span class="who">B</span><div class="bubble"><p class="jp">いいえ、ともだちと いきます。</p><p class="id">Tidak, pergi bersama teman.</p></div></div>
+      </div>
+
+      
+
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>📖 Minna no Nihongo Bab 1–5 — bagian dari Portofolio テンドウ.</p>
+    <p class="footer-jp">継続は力なり — Konsistensi adalah kekuatan.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
